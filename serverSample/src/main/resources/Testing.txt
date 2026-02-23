@@ -1,0 +1,80 @@
+curl -N http://localhost:8080/mcp/sse
+
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"1",
+        "method":"initialize",
+        "params":{
+          "protocolVersion":"2024-11-05",
+          "capabilities":{},
+          "clientInfo":{"name":"curl","version":"1.0"}
+        }
+      }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "method":"notifications/initialized",
+        "params":{}
+      }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"2",
+        "method":"tools/list",
+        "params":{}
+      }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"2",
+        "method":"prompts/list",
+        "params":{}
+      }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"2",
+        "method":"resources/list",
+        "params":{}
+      }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "Calculate",
+                "arguments": {
+                  "angleInRadians": "1.57079632679"
+                }
+              }
+            }'
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "SendEmail",
+                "arguments": {
+                  "toAddress": "sharan@gmail.com",
+                  "subject": "Test Mail Subject",
+                  "body": "Test Mail Body"
+                }
+              }
+            }'

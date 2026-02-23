@@ -1,0 +1,9 @@
+server:
+  name: server-sample
+  port: 8080
+logging:
+  level:
+    io: TRACE
+    #com: TRACE
+    #org.springframework: TRACE
+    org.hypermcp: TRACE

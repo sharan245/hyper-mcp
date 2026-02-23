@@ -1,0 +1,26 @@
+curl -X POST http://localhost:8081/api/library/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+        "newConversation": true,
+        "question": "What books are available on Java?"
+      }'
+
+
+curl -X POST http://localhost:8081/api/library/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+        "conversationId": "resp_0db5a21ed928290900699c60327f488195b0656949bc6898e3",
+        "newConversation" : false,
+        "question": "What books are available in Python?"
+      }'
+
+
+
+
+curl --no-buffer -N -X POST http://localhost:8081/api/library/stream \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{
+        "conversationId": "stream-123",
+        "question": "Suggest some science fiction books"
+      }'

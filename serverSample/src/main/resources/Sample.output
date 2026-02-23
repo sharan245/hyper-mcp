@@ -1,0 +1,130 @@
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"1",
+        "method":"initialize",
+        "params":{
+          "protocolVersion":"2024-11-05",
+          "capabilities":{},
+          "clientInfo":{"name":"curl","version":"1.0"}
+        }
+      }'
+
+data:{"jsonrpc":"2.0","id":"1","result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":false}},"serverInfo":{"name":"server-sample","version":"1.0.0"}}}
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "jsonrpc":"2.0",
+        "id":"2",
+        "method":"tools/list",
+        "params":{}
+      }'
+
+{
+    "jsonrpc": "2.0",
+    "id": "2",
+    "result": {
+        "tools": [
+            {
+                "name": "hello",
+                "description": "test tool"
+            },
+            {
+                "name": "Calculate",
+                "description": "Use this tool for basic financial and trigonometric calculations",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "angleInRadians": {
+                            "type": "number",
+                            "description": "Angle in radians for cosine calculation",
+                            "examples": [
+                                "0",
+                                "1.57079632679",
+                                "3.14159265359"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "angleInRadians"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            {
+                "name": "SendEmail",
+                "description": "Use this Tool to send Email for given address",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "toAddress": {
+                            "type": "string",
+                            "description": "Receiver email address",
+                            "examples": [
+                                "test@gmail.com"
+                            ],
+                            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                            "format": ""
+                        },
+                        "subject": {
+                            "type": "string",
+                            "description": "Email subject"
+                        },
+                        "body": {
+                            "type": "string",
+                            "description": "Email body"
+                        }
+                    },
+                    "required": [
+                        "toAddress",
+                        "subject",
+                        "body"
+                    ],
+                    "additionalProperties": false
+                }
+            }
+        ]
+    }
+}
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "Calculate",
+                "arguments": {
+                  "angleInRadians": "1.57079632679"
+                }
+              }
+            }'
+
+data:{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"Failed to invoke tool method cosValue, Unable to get Tool Result at this moment."}],"isError":true}}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+curl -X POST "http://localhost:8080/mcp/message?sessionId=4d864889-ba47-4059-8dc8-840b10549ead" \
+  -H "Content-Type: application/json" \
+  -d '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "SendEmail",
+                "arguments": {
+                  "toAddress": "sharan@gmail.com",
+                  "subject": "Test Mail Subject",
+                  "body": "Test Mail Body"
+                }
+              }
+            }'
+
+data:{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"Email queued for testing. to=sharan@gmail.com, subject=Test Mail Subject, bodyLength=14"}],"isError":false}}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

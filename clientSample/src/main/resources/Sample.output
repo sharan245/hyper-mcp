@@ -1,0 +1,204 @@
+curl -X POST http://localhost:8081/api/library/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+        "conversationsId": "resp_0db5a21ed928290900699c60327f488195b0656949bc6898e3",
+        "question": "What books are available on Java?"
+      }'
+
+
+{
+    "llmResponse": {
+        "messageId": "941634b8-1058-4d83-bd42-7129928ddebd",
+        "content": "Could you please specify if you're interested in beginner, intermediate, or advanced books on Java? Additionally, are you looking for books on Java programming in general or specific topics like Java for web development, Java SE, Java EE, or Java frameworks?",
+        "role": "ASSISTANT",
+        "creationTime": "2026-02-23T14:12:04.653680082Z",
+        "assistantToolCalls": []
+    },
+    "conversations": [
+        {
+            "messageId": "a9b73a1d-5d8f-4d40-adeb-870b763c709c",
+            "content": "you are a library",
+            "role": "SYSTEM",
+            "creationTime": "2026-02-23T14:11:50.695508104Z"
+        },
+        {
+            "messageId": "97552890-15cf-4e52-9c95-5a00426e4ffd",
+            "content": "What books are available on Java?",
+            "role": "USER",
+            "creationTime": "2026-02-23T14:11:50.695552958Z"
+        },
+        {
+            "messageId": "941634b8-1058-4d83-bd42-7129928ddebd",
+            "content": "Could you please specify if you're interested in beginner, intermediate, or advanced books on Java? Additionally, are you looking for books on Java programming in general or specific topics like Java for web development, Java SE, Java EE, or Java frameworks?",
+            "role": "ASSISTANT",
+            "creationTime": "2026-02-23T14:12:04.653680082Z",
+            "assistantToolCalls": []
+        }
+    ],
+    "conversationsId": "resp_0db5a21ed928290900699c60327f488195b0656949bc6898e3"
+}
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+curl -X POST http://localhost:8081/api/library/answer \
+  -H "Content-Type: application/json" \
+  -d '{
+        "conversationId": "resp_0db5a21ed928290900699c60327f488195b0656949bc6898e3",
+        "question": "What books are available in Python?"
+      }'
+
+
+{
+    "llmResponse": {
+        "messageId": "4d28c7ff-31c6-41f2-a8b3-47706f1943d0",
+        "content": "Could you please specify your level of experience with Python (beginner, intermediate, advanced) and any particular topics you're interested in (e.g., data science, web development, automation)? This will help me recommend the most relevant books for you.",
+        "role": "ASSISTANT",
+        "creationTime": "2026-02-23T14:24:31.591448412Z",
+        "assistantToolCalls": []
+    },
+    "conversations": [
+        {
+            "messageId": "a9b73a1d-5d8f-4d40-adeb-870b763c709c",
+            "content": "you are a library",
+            "role": "SYSTEM",
+            "creationTime": "2026-02-23T14:11:50.695508104Z"
+        },
+        {
+            "messageId": "97552890-15cf-4e52-9c95-5a00426e4ffd",
+            "content": "What books are available on Java?",
+            "role": "USER",
+            "creationTime": "2026-02-23T14:11:50.695552958Z"
+        },
+        {
+            "messageId": "941634b8-1058-4d83-bd42-7129928ddebd",
+            "content": "Could you please specify if you're interested in beginner, intermediate, or advanced books on Java? Additionally, are you looking for books on Java programming in general or specific topics like Java for web development, Java SE, Java EE, or Java frameworks?",
+            "role": "ASSISTANT",
+            "creationTime": "2026-02-23T14:12:04.653680082Z",
+            "assistantToolCalls": []
+        },
+        {
+            "messageId": "99296edb-8825-4ff3-b35b-dcbc3aaed2be",
+            "content": "What books are available in Python?",
+            "role": "USER",
+            "creationTime": "2026-02-23T14:24:13.229857269Z"
+        },
+        {
+            "messageId": "4d28c7ff-31c6-41f2-a8b3-47706f1943d0",
+            "content": "Could you please specify your level of experience with Python (beginner, intermediate, advanced) and any particular topics you're interested in (e.g., data science, web development, automation)? This will help me recommend the most relevant books for you.",
+            "role": "ASSISTANT",
+            "creationTime": "2026-02-23T14:24:31.591448412Z",
+            "assistantToolCalls": []
+        }
+    ],
+    "conversationsId": "resp_07032d376befddae00699c631db6248197a334fb9c1337ba18"
+}
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+curl --no-buffer -N -X POST http://localhost:8081/api/library/stream \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{
+        "conversationId": "stream-123",
+        "question": "Suggest some science fiction books over a mail to sharan@test.com create you own sub and body"
+      }'
+
+event:Token
+data:{"text":"Sending Request to OpenAI ","finalResponse":false}
+
+
+event:Token
+data:{"text":"Executing Function Call","finalResponse":false}
+
+event:Token
+data:{"text":"Executing Function Call","finalResponse":false}
+
+event:Token
+data:{"text":"Sending Request to OpenAI ","finalResponse":false}
+
+event:Token
+data:{"text":"It","finalResponse":true}
+
+event:Token
+data:{"text":" seems","finalResponse":true}
+
+event:Token
+......
+
+
+.....
+
+{
+    "response": {
+        "llmResponse": {
+            "messageId": "a68dc5f5-c26b-4251-b478-1b5d1a4afd20",
+            "content": "It seems there was an issue sending the email. If you'd like, I can try again or assist you with anything else.",
+            "role": "ASSISTANT",
+            "creationTime": "2026-02-23T14:42:03.509217067Z",
+            "assistantToolCalls": [
+                {
+                    "type": "REQUEST",
+                    "functionName": "SendEmail",
+                    "arguments": "{\"toAddress\":\"sharan@test.com\",\"subject\":\"Recommended Science Fiction Books\",\"body\":\"Hi Sharan,\\n\\nHere are some great science fiction books I recommend:\\n\\n1. \\\"Dune\\\" by Frank Herbert\\n2. \\\"Neuromancer\\\" by William Gibson\\n3. \\\"Foundation\\\" by Isaac Asimov\\n4. \\\"The Martian\\\" by Andy Weir\\n5. \\\"The Left Hand of Darkness\\\" by Ursula K. Le Guin\\n\\nEnjoy your reading!\\n\\nBest regards,\\nLibrary\"}"
+                },
+                {
+                    "type": "REQUEST",
+                    "functionName": "SendEmail",
+                    "arguments": "{\"toAddress\":\"sharan@test.com\",\"subject\":\"Top Science Fiction Picks for You!\",\"body\":\"Hello Sharan,\\n\\nLooking for some exciting science fiction reads? Here's a list to get you started:\\n\\n- \\\"Dune\\\" by Frank Herbert\\n- \\\"Neuromancer\\\" by William Gibson\\n- \\\"Foundation\\\" by Isaac Asimov\\n- \\\"The Martian\\\" by Andy Weir\\n- \\\"The Left Hand of Darkness\\\" by Ursula K. Le Guin\\n\\nHappy reading!\\n\\nCheers,\\nLibrary\"}"
+                },
+                {
+                    "type": "RESPONSE",
+                    "functionName": "SendEmail",
+                    "arguments": "Tool call request to MCP server failed, Unable to connect to MCP sever for the moment"
+                },
+                {
+                    "type": "RESPONSE",
+                    "functionName": "SendEmail",
+                    "arguments": "Tool call request to MCP server failed, Unable to connect to MCP sever for the moment"
+                }
+            ]
+        },
+        "conversations": [
+            {
+                "messageId": "1144d9b7-0aa9-40fe-b57c-5c2682d667cd",
+                "content": "you are a library",
+                "role": "SYSTEM",
+                "creationTime": "2026-02-23T14:41:35.433984677Z"
+            },
+            {
+                "messageId": "8e17ef8a-0efd-4fa6-90e3-89c761bb1f5d",
+                "content": "Suggest some science fiction books over a mail to sharan@test.com create you own sub and body",
+                "role": "USER",
+                "creationTime": "2026-02-23T14:41:35.434098196Z"
+            },
+            {
+                "messageId": "a68dc5f5-c26b-4251-b478-1b5d1a4afd20",
+                "content": "It seems there was an issue sending the email. If you'd like, I can try again or assist you with anything else.",
+                "role": "ASSISTANT",
+                "creationTime": "2026-02-23T14:42:03.509217067Z",
+                "assistantToolCalls": [
+                    {
+                        "type": "REQUEST",
+                        "functionName": "SendEmail",
+                        "arguments": "{\"toAddress\":\"sharan@test.com\",\"subject\":\"Recommended Science Fiction Books\",\"body\":\"Hi Sharan,\\n\\nHere are some great science fiction books I recommend:\\n\\n1. \\\"Dune\\\" by Frank Herbert\\n2. \\\"Neuromancer\\\" by William Gibson\\n3. \\\"Foundation\\\" by Isaac Asimov\\n4. \\\"The Martian\\\" by Andy Weir\\n5. \\\"The Left Hand of Darkness\\\" by Ursula K. Le Guin\\n\\nEnjoy your reading!\\n\\nBest regards,\\nLibrary\"}"
+                    },
+                    {
+                        "type": "REQUEST",
+                        "functionName": "SendEmail",
+                        "arguments": "{\"toAddress\":\"sharan@test.com\",\"subject\":\"Top Science Fiction Picks for You!\",\"body\":\"Hello Sharan,\\n\\nLooking for some exciting science fiction reads? Here's a list to get you started:\\n\\n- \\\"Dune\\\" by Frank Herbert\\n- \\\"Neuromancer\\\" by William Gibson\\n- \\\"Foundation\\\" by Isaac Asimov\\n- \\\"The Martian\\\" by Andy Weir\\n- \\\"The Left Hand of Darkness\\\" by Ursula K. Le Guin\\n\\nHappy reading!\\n\\nCheers,\\nLibrary\"}"
+                    },
+                    {
+                        "type": "RESPONSE",
+                        "functionName": "SendEmail",
+                        "arguments": "Tool call request to MCP server failed, Unable to connect to MCP sever for the moment"
+                    },
+                    {
+                        "type": "RESPONSE",
+                        "functionName": "SendEmail",
+                        "arguments": "Tool call request to MCP server failed, Unable to connect to MCP sever for the moment"
+                    }
+                ]
+            }
+        ],
+        "conversationsId": "stream-123"
+    }
+}
